@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:latest
+    container_name: ruang_admin_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: ruang_admin_laravel
+      MYSQL_USER: ruang_admin_laravel
+      MYSQL_PASSWORD: "password123"
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./ruang_admin_laravel.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ruang_admin_network
+
+volumes:
+  mysql_data:
+
+networks:
+  ruang_admin_network:
+    driver: bridge
